@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Yoga Classes · Orange Vibe · Vinyasa Flow</title>
+    <!-- Font Awesome 6 for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins + Inter for clean look (normal sizes) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- ORANGE VIBE · NORMAL FONT SIZES ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 15px; /* slightly reduced base for better proportions */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff1e0;
+            color: #2a1c0c;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* ORANGE PALETTE */
+        :root {
+            --orange-zeal: #FF6B00;
+            --orange-blaze: #F05A00;
+            --orange-glow: #FFB77C;
+            --orange-mist: #FFE4D0;
+            --dark-earth: #2a1c0c;
+            --pure-white: #ffffff;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ----- BUTTONS (bold orange, comfortable size) ----- */
+        .btn {
+            border: none;
+            font-weight: 600;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px -6px rgba(255, 107, 0, 0.4);
+            min-height: 2.8rem;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--orange-zeal);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--orange-blaze);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -8px #ff6b00cc;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--orange-zeal);
+            color: var(--orange-zeal);
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: var(--orange-zeal);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ----- NAVBAR ----- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 4px solid var(--orange-zeal);
+            box-shadow: 0 10px 20px -10px rgba(255, 107, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--orange-zeal);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo i {
+            font-size: 2rem;
+            color: var(--dark-earth);
+            background: var(--orange-glow);
+            padding: 6px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--dark-earth);
+            transition: 0.2s;
+            font-size: 1rem;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+        .nav-links a:hover {
+            border-bottom-color: var(--orange-zeal);
+            color: var(--orange-zeal);
+        }
+
+        /* ----- HERO SECTION (adjusted font sizes) ----- */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+            padding: 3rem 2rem;
+            background: radial-gradient(circle at 80% 30%, #ffd8b5, #fff1e0 70%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "🧘";
+            font-size: 16rem;
+            opacity: 0.03;
+            position: absolute;
+            bottom: -30px;
+            right: 20px;
+            transform: rotate(10deg);
+            pointer-events: none;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            color: var(--dark-earth);
+        }
+        .hero-highlight {
+            color: var(--orange-zeal);
+            text-decoration: underline wavy var(--orange-zeal) 4px;
+            text-underline-offset: 10px;
+        }
+        .hero-content p {
+            font-size: 1.1rem;
+            margin: 1.5rem 0 2rem;
+            color: #4a3a28;
+            max-width: 500px;
+            font-weight: 400;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+        }
+        .hero-gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 24px;
+            box-shadow: 16px 16px 0 var(--orange-zeal);
+            border: 3px solid white;
+            transition: 0.3s ease;
+        }
+        .hero-gallery img:hover {
+            transform: translate(-6px, -6px);
+            box-shadow: 22px 22px 0 var(--orange-zeal);
+        }
+        .hero-gallery img:nth-child(even) {
+            box-shadow: -16px 16px 0 var(--orange-zeal);
+        }
+        .hero-gallery img:nth-child(even):hover {
+            transform: translate(6px, -6px);
+            box-shadow: -22px 22px 0 var(--orange-zeal);
+        }
+
+        /* ----- VIBE BANNER (normal text) ----- */
+        .vibe-banner {
+            background: var(--orange-zeal);
+            color: white;
+            padding: 0.9rem;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: inset 0 -3px 0 #c44d00;
+            border-bottom: 3px solid white;
+        }
+        .vibe-banner i {
+            margin: 0 10px;
+            color: var(--dark-earth);
+            font-size: 1.5rem;
+        }
+
+        /* ----- REGISTRATION CARD (normalized font sizes) ----- */
+        .register-section {
+            padding: 4rem 1rem;
+            background: linear-gradient(145deg, #fffaf5, #ffe1cc);
+        }
+        .register-card {
+            max-width: 650px;
+            margin: 0 auto;
+            background: var(--pure-white);
+            border-radius: 50px 50px 50px 20px;
+            padding: 2.5rem 3rem;
+            border: 4px solid var(--orange-zeal);
+            box-shadow: 0 30px 45px -20px #ff6b00;
+            position: relative;
+            overflow: hidden;
+        }
+        .register-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 120px;
+            background: var(--orange-glow);
+            opacity: 0.2;
+            border-radius: 0 0 0 120px;
+        }
+        .register-card h2 {
+            font-size: 2.2rem;
+            color: var(--orange-zeal);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 0.3rem;
+        }
+        .register-card h2 i {
+            font-size: 2.4rem;
+            color: var(--dark-earth);
+            background: var(--orange-mist);
+            padding: 8px;
+            border-radius: 50px;
+        }
+        .register-sub {
+            font-size: 1rem;
+            color: #a75528;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            border-left: 6px solid var(--orange-zeal);
+            padding-left: 1.2rem;
+        }
+
+        .input-group {
+            margin: 1.5rem 0;
+        }
+        .input-group label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+            color: #3e2c18;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.9rem 1.5rem;
+            border-radius: 50px;
+            border: 2px solid #ffd9bf;
+            font-size: 1rem;
+            background: #fffcf9;
+            transition: 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--orange-zeal);
+            outline: none;
+            box-shadow: 0 0 0 4px #ffe0c0;
+        }
+        .input-group select {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%23FF6B00" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 1.5rem center;
+            appearance: none;
+        }
+
+        .btn-register {
+            background: var(--orange-zeal);
+            color: white;
+            width: 100%;
+            padding: 1.1rem;
+            font-size: 1.3rem;
+            border-radius: 60px;
+            margin: 1.5rem 0 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 15px 25px -8px #ff6b00;
+        }
+        .btn-register:hover {
+            background: #e05a00;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -8px #ff6b00;
+        }
+
+        /* ----- CLASSES SECTION (normal card text) ----- */
+        .featured {
+            padding: 4rem 2rem;
+            background: white;
+        }
+        .featured h3 {
+            font-size: 2.3rem;
+            text-align: center;
+            color: var(--dark-earth);
+            margin-bottom: 0.5rem;
+        }
+        .featured h3 i {
+            color: var(--orange-zeal);
+            margin: 0 8px;
+            font-size: 2rem;
+        }
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1300px;
+            margin: 2.5rem auto 0;
+        }
+        .class-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 18px 28px -12px #ff944d;
+            transition: 0.3s;
+            border: 2px solid var(--orange-zeal);
+        }
+        .class-card:hover {
+            transform: scale(1.02) translateY(-5px);
+            box-shadow: 0 25px 35px -12px #ff6b00;
+        }
+        .class-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 5px solid var(--orange-zeal);
+        }
+        .card-content {
+            padding: 1.5rem;
+        }
+        .card-content h4 {
+            font-size: 1.6rem;
+            color: var(--orange-zeal);
+            margin-bottom: 0.3rem;
+        }
+        .tag {
+            background: var(--orange-mist);
+            color: var(--orange-blaze);
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            display: inline-block;
+            font-size: 0.9rem;
+            border: 1px solid var(--orange-glow);
+        }
+        .card-content p {
+            font-size: 0.95rem;
+            margin-top: 0.8rem;
+            color: #4a3a28;
+        }
+
+        /* ----- FOOTER ----- */
+        footer {
+            background: #2a1c0c;
+            color: #ffdbb5;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border-top: 6px solid var(--orange-zeal);
+        }
+        footer .footer-icons i {
+            color: var(--orange-zeal);
+            font-size: 1.8rem;
+            margin: 0 12px;
+            transition: 0.2s;
+        }
+        footer .footer-icons i:hover {
+            transform: scale(1.1);
+            color: #ffaa5e;
+        }
+        footer p {
+            font-size: 1rem;
+            margin: 1rem 0 0.2rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; }
+            .class-grid { grid-template-columns: 1fr 1fr; }
+            .hero-content h1 { font-size: 2.8rem; }
+        }
+        @media (max-width: 600px) {
+            .class-grid { grid-template-columns: 1fr; }
+            .navbar { flex-direction: column; }
+            .hero-gallery img { height: 150px; }
+            .register-card { padding: 2rem; }
+            .register-card h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-sun"></i> YOGA CLASSES
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#register">Register</a>
+            <a href="#classes">Classes</a>
+            <a href="#"><i class="fas fa-spa" style="color:#FF6B00;"></i> Flow</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>
+                <span class="hero-highlight">breathe</span> deep,<br> flow <span style="color:#FF6B00;">wild</span>
+            </h1>
+            <p>Ignite your practice with bold orange energy · vinyasa for every soul</p>
+            <div class="hero-buttons">
+                <a href="#register"><button class="btn btn-primary"><i class="fas fa-fire"></i> join now</button></a>
+                <a href="#classes"><button class="btn btn-outline"><i class="fas fa-spa"></i> explore</button></a>
+            </div>
+        </div>
+        <div class="hero-gallery">
+            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&auto=format" alt="vinyasa flow" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&auto=format" alt="yoga group" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=600&auto=format" alt="sunset warrior" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?w=600&auto=format" alt="orange mats" loading="lazy">
+        </div>
+    </section>
+
+    <!-- VIBE BANNER -->
+    <div class="vibe-banner">
+        <i class="fas fa-sun"></i> ORANGE VIBE · IGNITE YOUR FLOW <i class="fas fa-sun"></i>
+    </div>
+
+    <!-- REGISTRATION CARD -->
+    <section class="register-section" id="register">
+        <div class="register-card">
+            <h2><i class="fas fa-lotus"></i> book your mat</h2>
+            <div class="register-sub">🔥 limited spots · orange energy</div>
+
+            <div class="input-group">
+                <label><i class="far fa-user"></i> full name</label>
+                <input type="text" id="regName" placeholder="e.g., Maya Sunflow">
+            </div>
+            <div class="input-group">
+                <label><i class="far fa-envelope"></i> email</label>
+                <input type="email" id="regEmail" placeholder="vinyasa@example.com">
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-calendar-alt"></i> pick your vibe</label>
+                <select id="regSession">
+                    <option value="☀️ 8am Morning Vinyasa">☀️ 8am Morning Vinyasa</option>
+                    <option value="🔥 10am Power Vinyasa">🔥 10am Power Vinyasa</option>
+                    <option value="🌙 5:30pm Golden Flow">🌙 5:30pm Golden Flow</option>
+                </select>
+            </div>
+
+            <button class="btn btn-register" id="registerBtn" onclick="submitRegistration()">
+                <i class="fas fa-fire"></i> complete booking
+            </button>
+            <p style="margin-top: 1.5rem; font-size: 0.85rem; color: #b45f2a; text-align: center; border-top: 2px dashed #FFB77C; padding-top: 0.8rem;">
+                <i class="fas fa-lock" style="color:#FF6B00;"></i>  secure · owner receives email
+            </p>
+        </div>
+    </section>
+
+    <!-- FEATURED CLASSES -->
+    <section class="featured" id="classes">
+        <h3><i class="fas fa-spa"></i> this week's flow <i class="fas fa-spa"></i></h3>
+        <div class="class-grid">
+            <div class="class-card">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&auto=format" alt="morning">
+                <div class="card-content">
+                    <h4>sunrise vinyasa</h4>
+                    <span class="tag">mon/wed 8am</span>
+                    <p>Wake up with breath and orange light.</p>
+                </div>
+            </div>
+            <div class="class-card">
+                <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&auto=format" alt="power">
+                <div class="card-content">
+                    <h4>power ignite</h4>
+                    <span class="tag">tue/thu 10am</span>
+                    <p>Build heat, build strength. Bold flow.</p>
+                </div>
+            </div>
+            <div class="class-card">
+                <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=600&auto=format" alt="evening">
+                <div class="card-content">
+                    <h4>golden hour yin</h4>
+                    <span class="tag">fri 5:30pm</span>
+                    <p>Slow deep stretch with orange glow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-icons">
+            <i class="fas fa-sun"></i>
+            <i class="fas fa-spa"></i>
+            <i class="fas fa-fire"></i>
+        </div>
+        <p style="font-size: 1.3rem; font-weight: 600;">YOGA CLASSES · ORANGE VIBE</p>
+        <p>breathe · flow · ignite</p>
+        <p style="margin-top: 1.5rem; opacity: 0.8; font-size: 0.9rem;">© vinyasa flow · all rights reserved</p>
+    </footer>
+
+    <!-- JavaScript for form submission to Apps Script -->
+    <script>
+        // 🔴 REPLACE WITH YOUR ACTUAL APPS SCRIPT WEB APP URL
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz4bnuAwnsNZaVqZRn3PR18hrGycKtyiro2SET7d1kjqb6Yl6OIOGnSwbEl2lqqnsFx/exec';  // <-- PASTE YOUR URL HERE
+
+        async function submitRegistration() {
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const session = document.getElementById('regSession').value;
+            const btn = document.getElementById('registerBtn');
+
+            if (!name || !email || !session) {
+                alert('🧘 Please fill in all fields');
+                return;
+            }
+            if (!email.includes('@') || !email.includes('.')) {
+                alert('📧 Enter a valid email address');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> sending...';
+
+            const registrationData = {
+                name: name,
+                email: email,
+                session: session,
+                timestamp: new Date().toLocaleString()
+            };
+
+            try {
+                await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(registrationData)
+                });
+
+                alert('✅ Registration sent! The owner will receive an email.');
+
+                document.getElementById('regName').value = '';
+                document.getElementById('regEmail').value = '';
+                document.getElementById('regSession').selectedIndex = 0;
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Failed to send. Check Apps Script URL.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-fire"></i> complete booking';
+            }
+        }
+
+        if (APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_URL') {
+            console.warn('⚠️  Please set your Apps Script URL in the HTML!');
+        }
+    </script>
+</body>
+</html>
